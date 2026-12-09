@@ -34,7 +34,7 @@ jobs:
         run: CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o ysunethelper ./cmd/ysunethelper
 
       - name: Test
-        run: go test ./...
+        run: go test -race -count=1 ./...
 
       - name: Smoke test
         run: ./ysunethelper -h 2>&1 | grep -q "^燕山大学校园网认证助手$"
